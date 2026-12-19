@@ -1,0 +1,52 @@
+erDiagram
+    dim_date ||--o{ fact_visits : "date_key"
+    dim_member ||--o{ fact_visits : "member_sk"
+    dim_workout ||--o{ fact_visits : "workout_sk"
+    dim_branch ||--o{ fact_visits : "branch_sk"
+
+    dim_date {
+        INTEGER date_key PK
+        DATE full_date
+        INTEGER year
+        INTEGER quarter
+        INTEGER month
+        VARCHAR month_name
+        INTEGER day
+        INTEGER day_of_week
+        BOOLEAN is_weekend
+    }
+
+    dim_member {
+        INTEGER member_sk PK
+        INTEGER person_id
+        VARCHAR name
+        VARCHAR branch
+        VARCHAR plan
+        DATE valid_from
+        DATE valid_to
+        BOOLEAN is_current
+    }
+
+    dim_workout {
+        INTEGER workout_sk PK
+        INTEGER item_id
+        VARCHAR title
+        VARCHAR category
+        DECIMAL price
+    }
+
+    dim_branch {
+        INTEGER branch_sk PK
+        VARCHAR branch_name
+    }
+
+    fact_visits {
+        INTEGER visit_id PK
+        INTEGER date_key FK
+        INTEGER member_sk FK
+        INTEGER workout_sk FK
+        INTEGER branch_sk FK
+        INTEGER quantity
+        DECIMAL unit_price
+        DECIMAL revenue
+    }
